@@ -1,0 +1,54 @@
+/* ========================================
+   AL MANAF — Page-Specific Styles
+   ======================================== */
+
+/* ---- Dashboard ---- */
+.dashboard-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-lg); margin-bottom:var(--space-2xl); }
+.dashboard-grid { display:grid; grid-template-columns:2fr 1fr; gap:var(--space-lg); margin-bottom:var(--space-2xl); }
+.dashboard-alerts { display:flex; flex-direction:column; gap:var(--space-sm); }
+
+/* ---- Product Grid ---- */
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--space-lg); }
+
+/* ---- Reseller Tier ---- */
+.tier-badge { display:inline-flex; align-items:center; gap:4px; }
+.tier-badge--bronze { color:#CD7F32; }
+.tier-badge--silver { color:#C0C0C0; }
+.tier-badge--gold { color:var(--color-accent); }
+
+/* ---- Stock Inline Edit ---- */
+.stock-adjust { display:inline-flex; align-items:center; gap:var(--space-xs); }
+.stock-adjust__btn { width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid var(--color-surface-border); background:var(--color-bg); color:var(--color-text); border-radius:var(--radius-xs); cursor:pointer; font-size:14px; transition:all var(--transition-fast); }
+.stock-adjust__btn:hover { background:var(--color-surface-hover); border-color:rgba(255,255,255,0.12); }
+.stock-adjust__value { min-width:36px; text-align:center; font-weight:var(--font-weight-semibold); font-size:var(--font-size-sm); }
+
+/* ---- P&L Summary ---- */
+.pnl-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-lg); margin-bottom:var(--space-2xl); }
+.pnl-card { text-align:center; }
+.pnl-card__value { font-size:var(--font-size-xl); font-weight:var(--font-weight-bold); margin-bottom:var(--space-xs); }
+.pnl-card__label { font-size:var(--font-size-xs); color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.5px; }
+.pnl-card__value--revenue { color:var(--color-info); }
+.pnl-card__value--cogs { color:var(--color-warning); }
+.pnl-card__value--commission { color:var(--color-accent); }
+.pnl-card__value--profit { color:var(--color-success); }
+.pnl-card__value--loss { color:var(--color-danger); }
+
+/* ---- Order Timeline ---- */
+.order-timeline { display:flex; flex-direction:column; gap:var(--space-md); padding-left:var(--space-lg); border-left:2px solid var(--color-surface-border); }
+.order-timeline__step { position:relative; padding-left:var(--space-lg); }
+.order-timeline__step::before { content:''; position:absolute; left:calc(-1 * var(--space-lg) - 5px); top:4px; width:10px; height:10px; border-radius:50%; background:var(--color-surface-border); border:2px solid var(--color-bg); }
+.order-timeline__step.active::before { background:var(--color-primary); }
+.order-timeline__step.done::before { background:var(--color-success); }
+.order-timeline__label { font-size:var(--font-size-sm); font-weight:var(--font-weight-medium); color:var(--color-text); }
+.order-timeline__date { font-size:var(--font-size-xs); color:var(--color-text-faint); }
+
+/* ---- Responsive ---- */
+@media (max-width:1200px) {
+  .dashboard-stats { grid-template-columns:repeat(2,1fr); }
+  .dashboard-grid { grid-template-columns:1fr; }
+  .pnl-summary { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:768px) {
+  .dashboard-stats { grid-template-columns:1fr; }
+  .pnl-summary { grid-template-columns:1fr; }
+}

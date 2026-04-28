@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>AlManaf.id</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {margin:0;font-family:Arial;background:#f4f4f4;}
+.sidebar {
+  width:230px;height:100vh;background:#0f3d2e;color:white;
+  position:fixed;padding:20px;
+}
+.sidebar h2 {color:gold;}
+.sidebar p {cursor:pointer;margin:10px 0;}
+.main {margin-left:250px;padding:20px;}
+.card {background:white;padding:15px;border-radius:10px;margin:10px;}
+.grid {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.produk {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+button {background:#0f3d2e;color:white;border:none;padding:8px;border-radius:5px;cursor:pointer;}
+input {padding:5px;margin:5px;}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>AL MANAF</h2>
+  <p>almanaf.id</p>
+  <hr>
+  <p onclick="showPage('dashboard')">Dashboard</p>
+  <p onclick="showPage('produk')">Produk</p>
+  <p onclick="showPage('reseller')">Reseller</p>
+  <p onclick="showPage('laporan')">Laporan</p>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <h1>Dashboard</h1>
+  <div class="grid">
+    <div class="card">Penjualan <h3 id="totalPenjualan">0</h3></div>
+    <div class="card">Order <h3 id="totalOrder">0</h3></div>
+    <div class="card">Produk <h3 id="totalProduk">0</h3></div>
+    <div class="card">Reseller <h3>Aktif</h3></div>
+  </div>
+  <canvas id="chart"></canvas>
+</div>
+
+<!-- PRODUK -->
+<div id="produk" style="display:none;">
+  <h1>Produk</h1>
+
+  <h3>Tambah Produk</h3>
+  <input id="nama" placeholder="Nama">
+  <input id="harga" placeholder="Harga">
+  <input id="stok" placeholder="Stok">
+  <button onclick="tambahProduk()">Tambah</button>
+
+  <div class="produk" id="listProduk"></div>
+
+  <h2>Keranjang</h2>
+  <div id="cart"></div>
+  <h3>Total: Rp <span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- RESELLER -->
+<div id="reseller" style="display:none;">
+  <h1>Mode Reseller</h1>
+  <p>Diskon otomatis 20%</p>
+  <button onclick="toggleReseller()">Aktifkan / Nonaktifkan</button>
+  <p>Status: <span id="statusReseller">OFF</span></p>
+</div>
+
+<!-- LAPORAN -->
+<div id="laporan" style="display:none;">
+  <h1>Laporan Keuangan</h1>
+  <div class="card">
+    Total Pendapatan: Rp <span id="laporanTotal">0</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+let produk = [
+  {nama:"Koko Premium", harga:199000, stok:10},
+  {nama:"Gamis Aisyah", harga:299000, stok:8}
+];
+
+let cart = [];
+let total = 0;
+let penjualan = 0;
+let order = 0;
+let reseller = false;
+
+/* Navigasi */
+function showPage(page){
+  document.querySelectorAll(".main > div").forEach(d=>d.style.display="none");
+  document.getElementById(page).style.display="block";
+}
+
+/* Render Produk */
+function renderProduk(){
+  let html="";
+  produk.forEach((p,i)=>{
+    html+=`
+    <div class="card">
+      <h4>${p.nama}</h4>
+      <p>Rp ${p.harga}</p>
+      <p>Stok: ${p.stok}</p>
+      <button onclick="beli(${i})">Beli</button>
+    </div>`;
+  });
+  document.getElementById("listProduk").innerHTML=html;
+  document.getElementById("totalProduk").innerText=produk.length;
+}
+renderProduk();
+
+/* Tambah Produk */
+function tambahProduk(){
+  let nama=document.getElementById("nama").value;
+  let harga=parseInt(document.getElementById("harga").value);
+  let stok=parseInt(document.getElementById("stok").value);
+  produk.push({nama,harga,stok});
+  renderProduk();
+}
+
+/* Beli */
+function beli(i){
+  if(produk[i].stok<=0){alert("Stok habis");return;}
+  produk[i].stok--;
+  let harga=produk[i].harga;
+
+  if(reseller){ harga *= 0.8; }
+
+  cart.push(harga);
+  total+=harga;
+
+  document.getElementById("total").innerText=total;
+  renderProduk();
+}
+
+/* Checkout */
+function checkout(){
+  penjualan+=total;
+  order++;
+
+  document.getElementById("totalPenjualan").innerText=penjualan;
+  document.getElementById("totalOrder").innerText=order;
+  document.getElementById("laporanTotal").innerText=penjualan;
+
+  alert("Berhasil bayar Rp "+total);
+
+  total=0;
+  cart=[];
+  document.getElementById("total").innerText=0;
+}
+
+/* Reseller */
+function toggleReseller(){
+  reseller=!reseller;
+  document.getElementById("statusReseller").innerText = reseller ? "ON" : "OFF";
+}
+
+/* Chart */
+new Chart(document.getElementById("chart"),{
+  type:"bar",
+  data:{
+    labels:["Jan","Feb","Mar","Apr"],
+    datasets:[{
+      label:"Penjualan",
+      data:[10,20,15,30]
+    }]
+  }
+});
+</script>
+
+</body>
+</html>

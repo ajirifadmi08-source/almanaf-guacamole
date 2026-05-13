@@ -19,8 +19,8 @@ const PageLaporan = {
       </div>
 
       <div class="tabs">
-        <button class="tab ${this.activeTab==='pnl'?'active':''}" onclick="PageLaporan.setTab('pnl')">Laba Rugi (P&L)</button>
-        <button class="tab ${this.activeTab==='sales'?'active':''}" onclick="PageLaporan.setTab('sales')">Sales Report</button>
+        <button class="tab ${this.activeTab === 'pnl' ? 'active' : ''}" onclick="PageLaporan.setTab('pnl')">Laba Rugi (P&L)</button>
+        <button class="tab ${this.activeTab === 'sales' ? 'active' : ''}" onclick="PageLaporan.setTab('sales')">Sales Report</button>
       </div>
       <div id="laporan-tab-content"></div>
     `;
@@ -114,8 +114,8 @@ const PageLaporan = {
               ${Store.finances.map(f => `<tr>
                 <td>${formatTanggal(f.tanggal)}</td>
                 <td style="color:var(--color-accent);font-weight:600">${f.orderId}</td>
-                <td><span class="badge ${f.tipe==='kredit'?'badge--success':'badge--danger'}">${f.tipe==='kredit'?'Kredit':'Debit'}</span></td>
-                <td style="font-weight:600;color:${f.tipe==='kredit'?'var(--color-success)':'var(--color-danger)'}">${f.tipe==='kredit'?'+':'−'} ${formatRupiah(f.jumlah)}</td>
+                <td><span class="badge ${f.tipe === 'kredit' ? 'badge--success' : 'badge--danger'}">${f.tipe === 'kredit' ? 'Kredit' : 'Debit'}</span></td>
+                <td style="font-weight:600;color:${f.tipe === 'kredit' ? 'var(--color-success)' : 'var(--color-danger)'}">${f.tipe === 'kredit' ? '+' : '−'} ${formatRupiah(f.jumlah)}</td>
                 <td style="color:var(--color-text-muted)">${f.keterangan}</td>
               </tr>`).join('')}
             </tbody>

@@ -104,7 +104,7 @@ const Store = {
         finances: this.finances,
         resellerMode: this.resellerMode,
       }));
-    } catch(e) { console.warn('Gagal menyimpan data:', e); }
+    } catch (e) { console.warn('Gagal menyimpan data:', e); }
   },
 
   load() {
@@ -118,7 +118,7 @@ const Store = {
         if (data.finances) this.finances = data.finances;
         if (data.resellerMode !== undefined) this.resellerMode = data.resellerMode;
       }
-    } catch(e) { console.warn('Gagal memuat data:', e); }
+    } catch (e) { console.warn('Gagal memuat data:', e); }
   },
 };
 

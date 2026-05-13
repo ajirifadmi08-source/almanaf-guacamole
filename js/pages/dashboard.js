@@ -115,8 +115,8 @@ const PageDashboard = {
             </tr></thead>
             <tbody>
               ${recentOrders.map(o => {
-                const reseller = o.resellerId ? Store.getReseller(o.resellerId) : null;
-                return `<tr>
+      const reseller = o.resellerId ? Store.getReseller(o.resellerId) : null;
+      return `<tr>
                   <td style="font-weight:600;color:var(--color-accent)">${o.id}</td>
                   <td>${formatTanggal(o.tanggal)}</td>
                   <td>${o.customer}</td>
@@ -124,7 +124,7 @@ const PageDashboard = {
                   <td style="font-weight:600">${formatRupiah(o.total)}</td>
                   <td>${getStatusBadge(o.status)}</td>
                 </tr>`;
-              }).join('')}
+    }).join('')}
             </tbody>
           </table>
         </div>
@@ -165,7 +165,7 @@ const PageDashboard = {
         },
         scales: {
           x: { ticks: { color: '#545D68', font: { family: 'Inter' } }, grid: { color: 'rgba(255,255,255,0.04)' } },
-          y: { ticks: { color: '#545D68', font: { family: 'Inter' }, callback: v => 'Rp ' + (v/1000000).toFixed(1) + 'jt' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+          y: { ticks: { color: '#545D68', font: { family: 'Inter' }, callback: v => 'Rp ' + (v / 1000000).toFixed(1) + 'jt' }, grid: { color: 'rgba(255,255,255,0.04)' } },
         }
       }
     });

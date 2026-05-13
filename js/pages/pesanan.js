@@ -22,10 +22,10 @@ const PagePesanan = {
 
       <div class="filter-bar">
         <button class="tab ${!this.filterStatus ? 'active' : ''}" onclick="PagePesanan.setFilter('')">Semua</button>
-        <button class="tab ${this.filterStatus==='pending' ? 'active' : ''}" onclick="PagePesanan.setFilter('pending')">Pending</button>
-        <button class="tab ${this.filterStatus==='proses' ? 'active' : ''}" onclick="PagePesanan.setFilter('proses')">Proses</button>
-        <button class="tab ${this.filterStatus==='selesai' ? 'active' : ''}" onclick="PagePesanan.setFilter('selesai')">Selesai</button>
-        <button class="tab ${this.filterStatus==='batal' ? 'active' : ''}" onclick="PagePesanan.setFilter('batal')">Batal</button>
+        <button class="tab ${this.filterStatus === 'pending' ? 'active' : ''}" onclick="PagePesanan.setFilter('pending')">Pending</button>
+        <button class="tab ${this.filterStatus === 'proses' ? 'active' : ''}" onclick="PagePesanan.setFilter('proses')">Proses</button>
+        <button class="tab ${this.filterStatus === 'selesai' ? 'active' : ''}" onclick="PagePesanan.setFilter('selesai')">Selesai</button>
+        <button class="tab ${this.filterStatus === 'batal' ? 'active' : ''}" onclick="PagePesanan.setFilter('batal')">Batal</button>
       </div>
 
       ${filtered.length > 0 ? `
@@ -37,8 +37,8 @@ const PagePesanan = {
             </tr></thead>
             <tbody>
               ${filtered.map(o => {
-                const r = o.resellerId ? Store.getReseller(o.resellerId) : null;
-                return `<tr>
+      const r = o.resellerId ? Store.getReseller(o.resellerId) : null;
+      return `<tr>
                   <td style="font-weight:600;color:var(--color-accent)">${o.id}</td>
                   <td>${formatTanggal(o.tanggal)}</td>
                   <td>${o.customer}</td>
@@ -52,7 +52,7 @@ const PagePesanan = {
                     ${o.status === 'proses' ? `<button class="btn btn--ghost btn--sm" onclick="PagePesanan.updateStatus('${o.id}','selesai')" title="Selesai">✅</button>` : ''}
                   </td>
                 </tr>`;
-              }).join('')}
+    }).join('')}
             </tbody>
           </table>
         </div>
@@ -89,13 +89,13 @@ const PagePesanan = {
         <thead><tr><th>Produk</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead>
         <tbody>
           ${o.items.map(i => {
-            const p = Store.getProduct(i.produkId);
-            return `<tr><td>${p ? p.nama : 'Produk #' + i.produkId}</td><td>${i.qty}</td><td>${formatRupiah(i.harga)}</td><td style="font-weight:600">${formatRupiah(i.harga * i.qty)}</td></tr>`;
-          }).join('')}
+      const p = Store.getProduct(i.produkId);
+      return `<tr><td>${p ? p.nama : 'Produk #' + i.produkId}</td><td>${i.qty}</td><td>${formatRupiah(i.harga)}</td><td style="font-weight:600">${formatRupiah(i.harga * i.qty)}</td></tr>`;
+    }).join('')}
         </tbody>
       </table>
       <div style="text-align:right;font-size:18px;font-weight:700;color:var(--color-accent)">Total: ${formatRupiah(o.total)}</div>
-      ${r ? `<div style="text-align:right;font-size:12px;color:var(--color-text-muted);margin-top:4px">Komisi reseller (${(Store.settings.commissionRate*100)}%): ${formatRupiah(o.total * Store.settings.commissionRate)}</div>` : ''}
+      ${r ? `<div style="text-align:right;font-size:12px;color:var(--color-text-muted);margin-top:4px">Komisi reseller (${(Store.settings.commissionRate * 100)}%): ${formatRupiah(o.total * Store.settings.commissionRate)}</div>` : ''}
       
       ${o.status !== 'batal' ? `
       <div class="divider"></div>
@@ -138,7 +138,7 @@ const PagePesanan = {
           orderId: o.id,
           tipe: 'debit',
           jumlah: komisi,
-          keterangan: `Komisi reseller ${r.nama} (${Store.settings.commissionRate*100}%)`,
+          keterangan: `Komisi reseller ${r.nama} (${Store.settings.commissionRate * 100}%)`,
         });
       }
     }

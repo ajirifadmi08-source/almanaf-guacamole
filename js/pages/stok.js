@@ -19,8 +19,8 @@ const PageStok = {
       </div>
 
       <div class="tabs">
-        <button class="tab ${this.activeTab==='ringkasan'?'active':''}" onclick="PageStok.setTab('ringkasan')">Ringkasan Stok</button>
-        <button class="tab ${this.activeTab==='mutasi'?'active':''}" onclick="PageStok.setTab('mutasi')">Mutasi Stok</button>
+        <button class="tab ${this.activeTab === 'ringkasan' ? 'active' : ''}" onclick="PageStok.setTab('ringkasan')">Ringkasan Stok</button>
+        <button class="tab ${this.activeTab === 'mutasi' ? 'active' : ''}" onclick="PageStok.setTab('mutasi')">Mutasi Stok</button>
       </div>
       <div id="stok-tab-content"></div>
     `;
@@ -87,15 +87,15 @@ const PageStok = {
             </tr></thead>
             <tbody>
               ${logs.length > 0 ? logs.map(l => {
-                const p = Store.getProduct(l.produkId);
-                return `<tr>
+      const p = Store.getProduct(l.produkId);
+      return `<tr>
                   <td>${formatTanggal(l.tanggal)}</td>
                   <td style="font-weight:600">${p ? p.nama : 'Produk #' + l.produkId}</td>
-                  <td><span class="badge ${l.tipe==='masuk'?'badge--success':'badge--danger'} badge--dot">${l.tipe==='masuk'?'Masuk':'Keluar'}</span></td>
-                  <td style="font-weight:600;color:${l.tipe==='masuk'?'var(--color-success)':'var(--color-danger)'}">${l.tipe==='masuk'?'+':'−'}${l.jumlah}</td>
+                  <td><span class="badge ${l.tipe === 'masuk' ? 'badge--success' : 'badge--danger'} badge--dot">${l.tipe === 'masuk' ? 'Masuk' : 'Keluar'}</span></td>
+                  <td style="font-weight:600;color:${l.tipe === 'masuk' ? 'var(--color-success)' : 'var(--color-danger)'}">${l.tipe === 'masuk' ? '+' : '−'}${l.jumlah}</td>
                   <td style="color:var(--color-text-muted)">${l.keterangan}</td>
                 </tr>`;
-              }).join('') : '<tr><td colspan="5" class="empty-state" style="padding:40px">Belum ada log mutasi stok</td></tr>'}
+    }).join('') : '<tr><td colspan="5" class="empty-state" style="padding:40px">Belum ada log mutasi stok</td></tr>'}
             </tbody>
           </table>
         </div>

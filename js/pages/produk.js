@@ -36,9 +36,9 @@ const PageProduk = {
       ${filtered.length > 0 ? `
         <div class="product-grid">
           ${filtered.map((p, idx) => {
-            const emoji = productEmojis[p.kategori] || '📦';
-            const grad = productGradients[idx % productGradients.length];
-            return `
+      const emoji = productEmojis[p.kategori] || '📦';
+      const grad = productGradients[idx % productGradients.length];
+      return `
               <div class="product-card">
                 <div class="product-card__image" style="background:${grad}">
                   <span>${emoji}</span>
@@ -69,7 +69,7 @@ const PageProduk = {
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       ` : `
         <div class="empty-state">

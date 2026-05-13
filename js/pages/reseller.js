@@ -19,8 +19,8 @@ const PageReseller = {
       </div>
 
       <div class="tabs">
-        <button class="tab ${this.activeTab==='daftar'?'active':''}" onclick="PageReseller.setTab('daftar')">Daftar Reseller</button>
-        <button class="tab ${this.activeTab==='performa'?'active':''}" onclick="PageReseller.setTab('performa')">Performa</button>
+        <button class="tab ${this.activeTab === 'daftar' ? 'active' : ''}" onclick="PageReseller.setTab('daftar')">Daftar Reseller</button>
+        <button class="tab ${this.activeTab === 'performa' ? 'active' : ''}" onclick="PageReseller.setTab('performa')">Performa</button>
       </div>
 
       <div id="reseller-tab-content"></div>
@@ -51,10 +51,10 @@ const PageReseller = {
                 <td>${getTierBadge(r.tier)}</td>
                 <td style="font-weight:600">${formatRupiah(r.totalPenjualan)}</td>
                 <td style="color:var(--color-success);font-weight:600">${formatRupiah(r.komisi)}</td>
-                <td><span class="badge ${r.status==='aktif'?'badge--success':'badge--neutral'} badge--dot">${r.status==='aktif'?'Aktif':'Nonaktif'}</span></td>
+                <td><span class="badge ${r.status === 'aktif' ? 'badge--success' : 'badge--neutral'} badge--dot">${r.status === 'aktif' ? 'Aktif' : 'Nonaktif'}</span></td>
                 <td class="data-table__actions">
                   <button class="btn btn--ghost btn--sm" onclick="PageReseller.openDetail(${r.id})">👁️</button>
-                  <button class="btn btn--ghost btn--sm" onclick="PageReseller.toggleStatus(${r.id})">${r.status==='aktif'?'⏸️':'▶️'}</button>
+                  <button class="btn btn--ghost btn--sm" onclick="PageReseller.toggleStatus(${r.id})">${r.status === 'aktif' ? '⏸️' : '▶️'}</button>
                 </td>
               </tr>`).join('')}
             </tbody>
@@ -86,7 +86,7 @@ const PageReseller = {
               <div><div style="font-size:11px;color:var(--color-text-faint);text-transform:uppercase">Komisi</div><div style="font-weight:700;font-size:16px;color:var(--color-success)">${formatRupiah(r.komisi)}</div></div>
             </div>
             <div style="background:var(--color-bg);border-radius:6px;height:8px;overflow:hidden">
-              <div style="height:100%;width:${(r.totalPenjualan/maxSales*100).toFixed(1)}%;background:linear-gradient(90deg,var(--color-primary),var(--color-accent));border-radius:6px;transition:width 0.5s ease"></div>
+              <div style="height:100%;width:${(r.totalPenjualan / maxSales * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--color-primary),var(--color-accent));border-radius:6px;transition:width 0.5s ease"></div>
             </div>
           </div>
         `).join('')}
